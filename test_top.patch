@@ -1,0 +1,22 @@
+--- src/index.css
++++ src/index.css
+@@ -143,10 +143,9 @@
+ /* Custom placeholder overlay */
+ .editor-placeholder-overlay {
+   position: absolute;
+-  top: calc(1.8em + 0.2rem);
++  top: 1.8em;
+   left: 0;
+   right: 0;
+   pointer-events: none;
+   user-select: none;
+ }
+@@ -184,8 +183,8 @@
+ }
+ 
+ @media (max-width: 640px) {
+   .editor-placeholder-overlay {
+-    top: calc(1.8em + 0.85rem);
++    top: 1.8em;
+   }
+   .editor-placeholder-hint {

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Yellow Pad Clipboard — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Yellow Pad Clipboard</h1>
+      <p class="lede">
+        Everything you copy on the web is kept on this machine, alongside the page it
+        came from. Nothing is sent anywhere — this extension requests no network
+        permissions at all.
+      </p>
+
+      <section>
+        <label class="toggle">
+          <input id="capture-enabled" type="checkbox" />
+          <span>Capture copies</span>
+        </label>
+        <p class="hint">Turn this off to pause capture without uninstalling.</p>
+      </section>
+
+      <section>
+        <h2>Search shortcut</h2>
+        <p class="hint">
+          <kbd>⌘</kbd><kbd>⇧</kbd><kbd>K</kbd> on a Mac, or
+          <kbd>Ctrl</kbd><kbd>⇧</kbd><kbd>K</kbd> elsewhere, opens search over
+          the current page. Chrome may leave the shortcut unassigned if another
+          extension already claimed it — change it at
+          <code>chrome://extensions/shortcuts</code>.
+        </p>
+        <p class="hint">
+          The shortcut or the toolbar icon puts a search box on the current
+          page. If Chrome policy blocks scripting (common on GitHub at work),
+          the same search opens as the toolbar dropdown instead — that UI is
+          part of the extension, so the page cannot forbid it.
+        </p>
+      </section>
+
+      <section>
+        <h2>Excluded pages</h2>
+        <p class="hint">
+          One pattern per line. Copies made on these pages are never recorded — the
+          text does not leave the tab.
+        </p>
+        <textarea id="blacklist" spellcheck="false" rows="10"></textarea>
+        <p class="hint">
+          <code>bank.com</code> also covers its subdomains.
+          <code>*.internal.dev</code> and <code>github.com/settings*</code> work too.
+        </p>
+        <div class="row">
+          <button id="save" class="primary" type="button">Save</button>
+          <span id="status" class="status"></span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Your data</h2>
+        <p class="hint">
+          <span id="clip-count">0</span> clips stored locally.
+        </p>
+        <div class="row">
+          <button id="export" type="button">Export as JSON</button>
+          <button id="clear" class="danger" type="button">Delete everything</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

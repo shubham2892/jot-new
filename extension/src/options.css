@@ -1,0 +1,155 @@
+:root {
+  color-scheme: light dark;
+  --accent: hsl(174 72% 36%);
+  --bg: hsl(240 10% 99%);
+  --bg-subtle: hsl(240 8% 96%);
+  --border: hsl(240 8% 86%);
+  --text: hsl(240 10% 12%);
+  --text-muted: hsl(240 6% 38%);
+  --danger: hsl(0 70% 50%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: hsl(174 68% 48%);
+    --bg: hsl(240 8% 8%);
+    --bg-subtle: hsl(240 7% 12%);
+    --border: hsl(240 6% 20%);
+    --text: hsl(240 8% 94%);
+    --text-muted: hsl(240 6% 64%);
+    --danger: hsl(0 70% 62%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lede {
+  margin: 0 0 28px;
+  color: var(--text-muted);
+}
+
+section {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.hint {
+  margin: 4px 0 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  font-size: 12px;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  color: var(--text);
+  font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+button {
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--text-muted);
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #f7f8f8;
+  font-weight: 500;
+}
+
+button.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.status {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  margin: 0 1px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font: 10.5px/1 inherit;
+  font-weight: 500;
+}
+

@@ -1,0 +1,13 @@
+{
+  "projects": {
+    "default": "jot-app-f0a2f"
+  },
+  "targets": {
+    "jot-app-f0a2f": {
+      "hosting": {
+        "production": ["jot-app-f0a2f"],
+        "staging": ["jot-app-staging"]
+      }
+    }
+  }
+}

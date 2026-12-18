@@ -1,0 +1,255 @@
+:root {
+  color-scheme: light dark;
+  --bg-primary: 240 8% 96%;
+  --bg-secondary: 240 6% 93%;
+  --bg-elevated: 240 10% 99%;
+  --accent: 174 72% 36%;
+  --accent-hover: 174 72% 30%;
+  --text-primary: 240 10% 12%;
+  --text-secondary: 240 6% 38%;
+  --text-muted: 240 5% 50%;
+  --border: 240 8% 86%;
+  --success: 174 50% 32%;
+  --danger: 0 70% 50%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: 240 8% 8%;
+    --bg-secondary: 240 7% 12%;
+    --bg-elevated: 240 8% 10%;
+    --accent: 174 68% 48%;
+    --accent-hover: 174 72% 58%;
+    --text-primary: 240 8% 94%;
+    --text-secondary: 240 6% 64%;
+    --text-muted: 240 5% 48%;
+    --border: 240 6% 20%;
+    --success: 174 50% 46%;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 480px;
+  height: 440px;
+  display: flex;
+  flex-direction: column;
+  background: hsl(var(--bg-elevated));
+  color: hsl(var(--text-primary));
+  font: 13px/1.5 "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.popup-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 12px 10px 14px;
+  flex-shrink: 0;
+}
+
+.popup-search:focus-within {
+  box-shadow: inset 0 -1.5px 0 hsl(var(--accent));
+}
+
+.popup-mark {
+  width: 15px;
+  height: 15px;
+  fill: hsl(var(--accent));
+  flex-shrink: 0;
+}
+
+#search {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  outline: none;
+  color: hsl(var(--text-primary));
+  font: inherit;
+  font-size: 15px;
+}
+
+#search::placeholder {
+  color: hsl(var(--text-muted));
+}
+
+.popup-count {
+  color: hsl(var(--text-muted));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.gear {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: hsl(var(--text-muted));
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gear svg {
+  width: 14px;
+  height: 14px;
+}
+
+.gear:hover {
+  color: hsl(var(--text-primary));
+  background: hsl(var(--accent) / 0.1);
+}
+
+.model-status {
+  margin: 0;
+  padding: 0 14px 6px;
+  color: hsl(var(--text-muted));
+  font-size: 11px;
+}
+
+.fallback-notice { display: none; }
+
+#list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.clip {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  position: relative;
+}
+
+.clip + .clip { margin-top: 1px; }
+
+.clip:hover,
+.clip.is-active {
+  background: hsl(var(--accent) / 0.12);
+}
+
+.clip.is-active::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 10px;
+  bottom: 10px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: hsl(var(--accent));
+}
+
+.clip.copied {
+  background: hsl(var(--accent) / 0.2);
+}
+
+.clip-text {
+  margin: 0 0 5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.clip-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: hsl(var(--text-muted));
+  font-size: 11.5px;
+}
+
+.clip-host {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: hsl(var(--text-secondary));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 240px;
+}
+
+.clip-host::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--accent));
+  flex-shrink: 0;
+}
+
+.clip-similar {
+  padding: 1px 7px;
+  border: 1px solid hsl(var(--accent) / 0.4);
+  border-radius: 999px;
+  color: hsl(var(--accent-hover));
+  font-size: 10px;
+  font-weight: 500;
+  cursor: help;
+}
+
+.clip-delete {
+  margin-left: auto;
+  background: none;
+  border: none;
+  padding: 0 2px;
+  color: hsl(var(--text-muted));
+  font: 16px/1 inherit;
+  cursor: pointer;
+  visibility: hidden;
+}
+
+.clip:hover .clip-delete,
+.clip.is-active .clip-delete {
+  visibility: visible;
+}
+
+.clip-delete:hover {
+  color: hsl(var(--danger));
+}
+
+.empty {
+  padding: 40px 24px;
+  text-align: center;
+  color: hsl(var(--text-muted));
+}
+
+mark {
+  background: hsl(var(--accent) / 0.22);
+  color: inherit;
+  border-radius: 3px;
+}
+
+.whisper {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0 14px 10px;
+  color: hsl(var(--text-muted));
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.local-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--success));
+  box-shadow: 0 0 0 3px hsl(var(--success) / 0.16);
+}

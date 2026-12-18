@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yellow Pad Clipboard — design preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="preview.css" />
+  </head>
+  <body>
+    <!-- ================= Chrome ================= -->
+    <div class="page-head">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="32" cy="30" r="10" />
+          <rect x="54" y="16" width="16" height="68" rx="5" />
+        </svg>
+        <div>
+          <h1>Yellow Pad Clipboard</h1>
+          <p>Design preview — Spotlight, dropdown, icon</p>
+        </div>
+      </div>
+      <div class="page-actions">
+        <button id="replay" class="ghost-button" type="button">Replay animation</button>
+        <button id="theme" class="ghost-button" type="button">Light</button>
+      </div>
+    </div>
+
+    <!-- ================= 1. Spotlight ================= -->
+    <section class="section">
+      <div class="section-head">
+        <h2>1 · Spotlight</h2>
+        <span class="kbd-hint"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>K</kbd> from any page</span>
+      </div>
+
+      <div class="stage" id="stage">
+        <!-- Faux page behind, so the scrim and blur read correctly -->
+        <div class="fake-page">
+          <div class="fake-bar">
+            <span class="fake-dot"></span><span class="fake-dot"></span><span class="fake-dot"></span>
+            <span class="fake-url">docs.stripe.com/api/charges</span>
+          </div>
+          <div class="fake-body">
+            <div class="fake-line w70"></div>
+            <div class="fake-line w95"></div>
+            <div class="fake-line w60"></div>
+            <div class="fake-block"></div>
+            <div class="fake-line w85"></div>
+            <div class="fake-line w45"></div>
+          </div>
+        </div>
+
+        <div class="scrim">
+          <div class="spotlight" id="spotlight">
+            <div class="spot-search">
+              <svg class="spot-mark" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="32" cy="30" r="10" />
+                <rect x="54" y="16" width="16" height="68" rx="5" />
+              </svg>
+              <input
+                id="spot-input"
+                type="text"
+                placeholder="Search everything you've copied…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <kbd class="esc">esc</kbd>
+            </div>
+
+            <div class="spot-dropdown" id="spot-dropdown" hidden>
+              <div class="spot-results" id="spot-results"></div>
+              <div class="spot-foot">
+                <div class="foot-hints">
+                  <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+                  <span><kbd>↵</kbd> copy</span>
+                  <span><kbd>⌘</kbd><kbd>↵</kbd> open source</span>
+                </div>
+                <div class="foot-meta">
+                  <span class="local-dot"></span>
+                  <span id="foot-count">6 clips</span>
+                  <span class="foot-sep">·</span>
+                  <span>on this device</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" id="toast">Copied to clipboard</div>
+      </div>
+    </section>
+
+    <!-- ================= 2. Dropdown ================= -->
+    <section class="section">
+      <div class="section-head">
+        <h2>2 · Toolbar dropdown</h2>
+        <span class="section-note">480 × 440 — Spotlight’s sibling, newest first</span>
+      </div>
+
+      <div class="popup-stage">
+        <div class="popup">
+          <div class="popup-search">
+            <svg class="popup-mark" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="32" cy="30" r="10" />
+              <rect x="54" y="16" width="16" height="68" rx="5" />
+            </svg>
+            <input type="text" placeholder="Search everything you've copied…" spellcheck="false" />
+            <span class="popup-count"></span>
+            <button class="gear" type="button" aria-label="Settings">⚙</button>
+          </div>
+          <div class="whisper"><span class="local-dot"></span> On this device</div>
+          <div class="popup-list" id="popup-list"></div>
+        </div>
+
+        <ul class="notes">
+          <li>Graphite + teal — not the yellow pad. Same jot mark.</li>
+          <li>Search is the top edge. Privacy sits under the field, not a footer bar.</li>
+          <li>Source still leads every row. Delete is a hover × in the live popup.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 3. Icon ================= -->
+    <section class="section">
+      <div class="section-head">
+        <h2>3 · Icon</h2>
+        <span class="section-note">Existing jot mark, squared off for the toolbar</span>
+      </div>
+
+      <div class="icon-row">
+        <div class="icon-group">
+          <div class="icon-set">
+            <span class="icon-tile amber s128"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+            <span class="icon-tile amber s48"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+            <span class="icon-tile amber s32"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+            <span class="icon-tile amber s16"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+          </div>
+          <p class="icon-label">A · Teal tile, white mark</p>
+        </div>
+
+        <div class="icon-group">
+          <div class="icon-set">
+            <span class="icon-tile ink s128"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+            <span class="icon-tile ink s48"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+            <span class="icon-tile ink s32"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+            <span class="icon-tile ink s16"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+          </div>
+          <p class="icon-label">B · Deeper teal, white mark</p>
+        </div>
+
+        <div class="icon-group">
+          <div class="icon-set">
+            <span class="icon-tile bare s128"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+            <span class="icon-tile bare s48"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+            <span class="icon-tile bare s32"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+            <span class="icon-tile bare s16"><svg viewBox="0 0 100 100"><circle cx="32" cy="30" r="10"/><rect x="54" y="16" width="16" height="68" rx="5"/></svg></span>
+          </div>
+          <p class="icon-label">C · Bare mark, no tile</p>
+        </div>
+      </div>
+    </section>
+
+    <script src="preview.js"></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Yellow Pad Clipboard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup-search">
+      <svg class="popup-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="32" cy="30" r="10" />
+        <rect x="54" y="16" width="16" height="68" rx="5" />
+      </svg>
+      <input
+        id="search"
+        type="text"
+        placeholder="Search everything you've copied…"
+        autocomplete="off"
+        spellcheck="false"
+        autofocus
+      />
+      <span id="count" class="popup-count"></span>
+      <button id="open-options" class="gear" type="button" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M6.5 1.5h3l.4 1.6a5 5 0 0 1 1.3.8l1.6-.5 1.5 2.6-1.2 1.1c.1.4.1.8.1 1.2s0 .8-.1 1.2l1.2 1.1-1.5 2.6-1.6-.5a5 5 0 0 1-1.3.8l-.4 1.6h-3l-.4-1.6a5 5 0 0 1-1.3-.8l-1.6.5L1.6 10l1.2-1.1A5 5 0 0 1 2.7 8c0-.4 0-.8.1-1.2L1.6 5.7 3.1 3.1l1.6.5a5 5 0 0 1 1.3-.8L6.5 1.5Zm1.5 4A2.5 2.5 0 1 0 8 10.5 2.5 2.5 0 0 0 8 5.5Z"
+          />
+        </svg>
+      </button>
+    </div>
+    <p class="whisper">
+      <span class="local-dot"></span>
+      On this device
+    </p>
+    <p id="fallback-notice" class="fallback-notice" hidden></p>
+    <p id="model-status" class="model-status" hidden></p>
+
+    <main id="list"></main>
+
+    <template id="clip-template">
+      <article class="clip">
+        <p class="clip-text"></p>
+        <div class="clip-meta">
+          <span class="clip-host"></span>
+          <span class="dot">·</span>
+          <span class="clip-time"></span>
+          <span class="clip-similar" hidden>similar</span>
+          <button class="clip-delete" type="button" title="Delete this clip" aria-label="Delete">×</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
